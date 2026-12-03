@@ -1,0 +1,512 @@
+/* ERP HBC – charte HBC (voir note de départ) */
+:root {
+  --bleu-hbc: #415f83;
+  --bleu-fonce: #2f4763;
+  --bleu-clair: #4a86a8;
+  --gris: #919296;
+  --anthracite: #383838;
+  --gris-texte: #626262;
+  --fond: #e6ebf1;
+  --champ: #e6ebf1;
+  --blanc: #ffffff;
+  --rouge: #b3261e;
+  --rouge-fond: #fdecea;
+  --orange: #9a5b00;
+  --orange-fond: #fff4e0;
+  --orange-bord: #e0a030;
+  --vert: #1e6b3a;
+  --vert-fond: #e8f5ec;
+  --ombre-tuile: 0 3px 3px rgba(0, 0, 0, 0.7);
+  --rayon: 16px;
+  --tuile: clamp(84px, calc((100vh - 420px) / 3), 118px);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--anthracite);
+  background: var(--blanc);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bleu-clair);
+  outline-offset: 3px;
+}
+
+.lecteur-seulement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Boutons ---------- */
+.bouton-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: var(--rayon);
+  background: var(--bleu-hbc);
+  color: var(--blanc);
+  font-size: 20px;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+
+.bouton-principal:hover:not(:disabled) {
+  background: var(--bleu-fonce);
+}
+
+.bouton-principal:disabled {
+  opacity: 0.7;
+}
+
+/* ---------- Écran de chargement ---------- */
+.chargement {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 15vh;
+  background: var(--blanc);
+  animation: apparaitre 0.4s ease-out;
+}
+
+.chargement-cadre {
+  width: min(648px, 86vw);
+  height: min(248px, 30vh);
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--bleu-hbc);
+  border-radius: 20px;
+}
+
+.chargement-titre {
+  font-size: clamp(56px, 6.7vw, 96px);
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  margin-right: -0.28em; /* compense l'espacement après la dernière lettre */
+  color: var(--bleu-hbc);
+  line-height: 1;
+}
+
+.chargement-logo {
+  position: absolute;
+  left: 50%;
+  bottom: 15vh;
+  transform: translateX(-50%);
+  width: 208px;
+  height: auto;
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Écran de connexion ---------- */
+.connexion {
+  display: flex;
+  min-height: 100%;
+  background: var(--blanc);
+}
+
+.connexion-bandeau {
+  flex: 0 0 33.1%;
+  background: var(--bleu-hbc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.connexion-zone {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 32px;
+}
+
+.connexion-formulaire {
+  width: min(611px, 100%);
+  padding-top: clamp(48px, 19.5vh, 200px);
+  padding-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.connexion-titre {
+  margin: 0 0 clamp(32px, 10vh, 104px);
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: 0.01em;
+}
+
+.champ {
+  margin-bottom: clamp(26px, 6.4vh, 66px);
+}
+
+.champ label {
+  display: block;
+  margin: 0 0 14px 9px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+}
+
+.champ input {
+  width: 100%;
+  height: 60px;
+  padding: 0 20px;
+  border: 2px solid transparent;
+  border-radius: var(--rayon);
+  background: var(--champ);
+  color: var(--anthracite);
+  font-size: 19px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.champ input:focus {
+  outline: none;
+  border-color: var(--bleu-clair);
+  background: var(--blanc);
+}
+
+.champ input[aria-invalid='true'] {
+  border-color: var(--rouge);
+}
+
+.champ input:disabled {
+  opacity: 0.75;
+}
+
+.champ-mot-de-passe {
+  position: relative;
+}
+
+.champ-mot-de-passe input {
+  padding-right: 120px;
+}
+
+.bouton-afficher {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  height: 44px;
+  min-width: 100px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--bleu-hbc);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bouton-afficher:hover:not(:disabled) {
+  background: rgba(65, 95, 131, 0.1);
+}
+
+.champ-erreur,
+.champ-avertissement {
+  margin: 8px 0 0 9px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.champ-erreur {
+  color: var(--rouge);
+}
+
+.champ-avertissement {
+  color: var(--orange);
+}
+
+.avis {
+  margin: -8px 0 24px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.avis-erreur {
+  background: var(--rouge-fond);
+  border-color: #f1b5ae;
+  color: var(--rouge);
+}
+
+.avis-attention {
+  background: var(--orange-fond);
+  border-color: var(--orange-bord);
+  color: var(--orange);
+}
+
+.avis-info {
+  background: var(--vert-fond);
+  border-color: #a9d5b7;
+  color: var(--vert);
+}
+
+.connexion-formulaire .bouton-principal {
+  align-self: center;
+  width: min(347px, 100%);
+  height: 62px;
+  margin-top: 8px;
+}
+
+.connexion-oubli {
+  margin: 22px 0 0;
+  text-align: center;
+  color: var(--gris-texte);
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .connexion-bandeau {
+    display: none;
+  }
+  .connexion-formulaire {
+    padding-top: 40px;
+  }
+}
+
+/* ---------- Portail (tuiles) ---------- */
+.portail {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bleu-hbc);
+  color: var(--blanc);
+}
+
+.portail-contenu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 64px 16px clamp(16px, 3.5vh, 40px);
+}
+
+/* Discret : nom et département à gauche, « Se déconnecter » à droite. */
+.portail-compte {
+  position: absolute;
+  top: 14px;
+  left: 32px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #d5deea;
+  font-size: 15px;
+  z-index: 2;
+}
+
+.portail-personne strong {
+  color: var(--blanc);
+  font-weight: 600;
+}
+
+.bouton-discret {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #d5deea;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bouton-discret:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--blanc);
+}
+
+.grille-tuiles {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  max-width: 840px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --ecart-lignes: clamp(14px, 4.4vh, 52px);
+  row-gap: var(--ecart-lignes);
+  align-content: start;
+  /* Place de 3 lignes réservée, et bloc centré en hauteur : les tuiles ne bougent pas d'une page à l'autre. */
+  min-height: calc(3 * (var(--tuile) + 48px) + 2 * var(--ecart-lignes));
+  margin: auto 0;
+}
+
+.tuile-case {
+  display: flex;
+  justify-content: center;
+}
+
+.tuile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 240px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--blanc);
+  text-decoration: none;
+  border-radius: 20px;
+}
+
+.tuile-carre {
+  display: block;
+  width: var(--tuile);
+  height: var(--tuile);
+  border-radius: calc(var(--tuile) * 0.133);
+  overflow: hidden;
+  background: var(--fond);
+  box-shadow: var(--ombre-tuile);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tuile-carre img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tuile-nom {
+  margin-top: clamp(8px, 1.4vh, 12px);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: pre-line;
+}
+
+a.tuile:hover .tuile-carre,
+a.tuile:focus-visible .tuile-carre {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 9px rgba(0, 0, 0, 0.5);
+}
+
+.tuile:focus-visible {
+  outline: 3px solid var(--blanc);
+  outline-offset: 4px;
+}
+
+.tuile-indisponible:hover .tuile-carre {
+  transform: translateY(-2px);
+}
+
+.tuile-vide {
+  cursor: default;
+}
+
+/* Flèches ‹ › en bas, toujours au même endroit. */
+.pagination {
+  padding-top: clamp(16px, 3vh, 32px);
+  display: flex;
+  gap: 18px;
+}
+
+.fleche-page {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--blanc);
+  font-size: 26px;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.fleche-page:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--blanc);
+}
+
+.fleche-page:disabled {
+  opacity: 0.3;
+}
+
+.bulle-bientot {
+  position: fixed;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.bulle-bientot span {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: 14px;
+  background: var(--blanc);
+  color: var(--anthracite);
+  font-size: 17px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  animation: apparaitre 0.2s ease-out;
+}
+
+@media (max-width: 700px) {
+  .grille-tuiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portail-compte {
+    left: 16px;
+    right: 8px;
+  }
+}
