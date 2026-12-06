@@ -18,7 +18,6 @@
   --vert-fond: #e8f5ec;
   --ombre-tuile: 0 3px 3px rgba(0, 0, 0, 0.7);
   --rayon: 16px;
-  --tuile: clamp(84px, calc((100vh - 420px) / 3), 118px);
   color-scheme: light;
 }
 
@@ -127,6 +126,86 @@ button:disabled {
   line-height: 1;
 }
 
+/* Nom d'application (ex. GESTISTOCK) : plus petit et moins espacé que « ERP » pour tenir dans le cadre. */
+.chargement-titre-long {
+  font-size: clamp(30px, 3.6vw, 52px);
+  letter-spacing: 0.14em;
+  margin-right: -0.14em;
+  padding: 0 24px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Application ouverte dans le portail : cadre plein écran + bouton flottant « Page d'accueil ». */
+.cadre-app {
+  position: fixed;
+  inset: 0;
+  z-index: 15; /* au-dessus de tout le portail (nom, « Se déconnecter »…), sous l'écran de chargement (20) */
+  background: var(--blanc);
+}
+
+
+/* Application encore en chargement : invisible (mais elle se charge). */
+.cadre-app-cache {
+  visibility: hidden;
+}
+
+/* Ouverture d'une application : l'écran de chargement s'affiche tout de suite, sans fondu. */
+.chargement-portail .chargement {
+  animation: none;
+}
+
+.chargement-message {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(15vh + 100px);
+  margin: 0;
+  text-align: center;
+  color: var(--gris-texte);
+  font-size: 16px;
+}
+
+.cadre-app-page {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.bouton-accueil {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bleu-fonce);
+  color: var(--fond);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  opacity: 0.82;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.bouton-accueil:hover,
+.bouton-accueil:focus-visible {
+  opacity: 1;
+  color: var(--blanc);
+}
+
+.chargement-portail {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
 .chargement-logo {
   position: absolute;
   left: 50%;
@@ -145,7 +224,8 @@ button:disabled {
 /* ---------- Écran de connexion ---------- */
 .connexion {
   display: flex;
-  min-height: 100%;
+  height: 100vh; /* tient sur un seul écran, sans défilement */
+  min-height: 520px;
   background: var(--blanc);
 }
 
@@ -161,19 +241,21 @@ button:disabled {
   flex: 1;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
   padding: 0 32px;
+  overflow-y: auto; /* (très petits écrans seulement) */
 }
 
 .connexion-formulaire {
   width: min(611px, 100%);
-  padding-top: clamp(48px, 19.5vh, 200px);
-  padding-bottom: 48px;
+  /* Placé à partir du haut (un message d'erreur ne fait rien bouger au-dessus) */
+  padding: clamp(24px, 17vh, 170px) 0 24px;
   display: flex;
   flex-direction: column;
 }
 
 .connexion-titre {
-  margin: 0 0 clamp(32px, 10vh, 104px);
+  margin: 0 0 clamp(20px, 6vh, 64px);
   text-align: center;
   font-size: 24px;
   font-weight: 700;
@@ -182,12 +264,12 @@ button:disabled {
 }
 
 .champ {
-  margin-bottom: clamp(26px, 6.4vh, 66px);
+  margin-bottom: clamp(16px, 3.8vh, 40px);
 }
 
 .champ label {
   display: block;
-  margin: 0 0 14px 9px;
+  margin: 0 0 10px 9px;
   font-size: 20px;
   font-weight: 700;
   color: #000;
@@ -224,16 +306,19 @@ button:disabled {
 }
 
 .champ-mot-de-passe input {
-  padding-right: 120px;
+  padding-right: 68px;
 }
 
 .bouton-afficher {
   position: absolute;
   top: 8px;
   right: 8px;
+  width: 44px;
   height: 44px;
-  min-width: 100px;
-  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -292,11 +377,11 @@ button:disabled {
   align-self: center;
   width: min(347px, 100%);
   height: 62px;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .connexion-oubli {
-  margin: 22px 0 0;
+  margin: 18px 0 0;
   text-align: center;
   color: var(--gris-texte);
   font-size: 15px;
@@ -307,12 +392,20 @@ button:disabled {
     display: none;
   }
   .connexion-formulaire {
-    padding-top: 40px;
+    padding: 32px 0;
   }
 }
 
 /* ---------- Portail (tuiles) ---------- */
+/* Designs « PAGE D'APPS (onglet1 à 4) » du 06/12, dessinés en 1440 × 1024.
+   --u = 1 px du design, réduit pour que tout tienne dans l'écran sans défilement
+   (la page « Informations HBC + Projets HBC » est la plus haute) et plafonné à 0,8 px :
+   tuiles de 120 px au plus (150 px jugés trop grands le 03/12). */
 .portail {
+  --u: clamp(0.5px, min(calc(100vh / 1150), calc(100vw / 1500)), 0.8px);
+  --tuile: calc(150 * var(--u));
+  --cadre-bord: #3a5576;
+  --cadre-fond: #506b8c;
   position: relative;
   min-height: 100%;
   display: flex;
@@ -326,11 +419,11 @@ button:disabled {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding: 64px 16px clamp(16px, 3.5vh, 40px);
+  /* Haut du premier cadre au même endroit sur toutes les pages ; place réservée en bas pour les flèches. */
+  padding: max(64px, calc(159 * var(--u))) 16px calc(38px + 2 * max(14px, 2.5vh));
 }
 
-/* Discret : nom et département à gauche, « Se déconnecter » à droite. */
+/* Discret : nom et département à gauche, « Se déconnecter » à droite (police réduite le 06/12). */
 .portail-compte {
   position: absolute;
   top: 14px;
@@ -341,7 +434,7 @@ button:disabled {
   justify-content: space-between;
   gap: 12px;
   color: #d5deea;
-  font-size: 15px;
+  font-size: 13px;
   z-index: 2;
 }
 
@@ -360,9 +453,14 @@ button:disabled {
   border-radius: 12px;
   background: transparent;
   color: #d5deea;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   transition: background 0.15s, color 0.15s;
+}
+
+.bouton-discret svg {
+  width: 18px;
+  height: 18px;
 }
 
 .bouton-discret:hover:not(:disabled) {
@@ -370,19 +468,41 @@ button:disabled {
   color: var(--blanc);
 }
 
+/* Une ou deux catégories par page, chacune dans un cadre : bandeau titre + zone des tuiles. */
+.pages-categories {
+  width: min(calc(995 * var(--u)), 100%);
+  display: flex;
+  flex-direction: column;
+  gap: calc(25 * var(--u));
+}
+
+.categorie {
+  border: max(2px, calc(5 * var(--u))) solid var(--cadre-bord);
+  background: var(--cadre-fond);
+}
+
+.categorie-titre {
+  margin: 0;
+  min-height: calc(65 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  border-bottom: max(3px, calc(8 * var(--u))) solid var(--cadre-bord);
+  font-size: max(16px, calc(24 * var(--u)));
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--blanc);
+}
+
 .grille-tuiles {
   list-style: none;
-  padding: 0;
-  width: 100%;
-  max-width: 840px;
+  margin: 0;
+  padding: calc(48 * var(--u)) calc(55 * var(--u)) calc(40 * var(--u));
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  --ecart-lignes: clamp(14px, 4.4vh, 52px);
-  row-gap: var(--ecart-lignes);
-  align-content: start;
-  /* Place de 3 lignes réservée, et bloc centré en hauteur : les tuiles ne bougent pas d'une page à l'autre. */
-  min-height: calc(3 * (var(--tuile) + 48px) + 2 * var(--ecart-lignes));
-  margin: auto 0;
+  row-gap: calc(80 * var(--u));
 }
 
 .tuile-case {
@@ -421,9 +541,15 @@ button:disabled {
   height: 100%;
 }
 
+/* Place de 2 lignes réservée sous chaque tuile : un nom sur 2 lignes (« Daily Reporting (Maintenance) »)
+   reste centré sans décaler les autres. */
 .tuile-nom {
-  margin-top: clamp(8px, 1.4vh, 12px);
-  font-size: 14px;
+  margin-top: max(6px, calc(16 * var(--u)));
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: max(13px, calc(18 * var(--u)));
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
@@ -445,13 +571,12 @@ a.tuile:focus-visible .tuile-carre {
   transform: translateY(-2px);
 }
 
-.tuile-vide {
-  cursor: default;
-}
-
-/* Flèches ‹ › en bas, toujours au même endroit. */
+/* Flèches ‹ › en bas au centre, toujours au même endroit (quelle que soit la hauteur des cadres). */
 .pagination {
-  padding-top: clamp(16px, 3vh, 32px);
+  position: absolute;
+  left: 50%;
+  bottom: max(14px, 2.5vh);
+  transform: translateX(-50%);
   display: flex;
   gap: 18px;
 }
@@ -502,9 +627,6 @@ a.tuile:focus-visible .tuile-carre {
 }
 
 @media (max-width: 700px) {
-  .grille-tuiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .portail-compte {
     left: 16px;
     right: 8px;

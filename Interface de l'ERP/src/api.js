@@ -100,7 +100,10 @@ async function appeler(methode, adresse, corps) {
 }
 
 // Ramène la réponse de /api/session/ à une forme simple.
-// Le format exact de GestiStock est à confirmer : on accepte plusieurs noms de champs.
+// Réponse réelle de GestiStock (vérifiée le 03/12/2026) :
+//   { connecte, identifiant, nom (nom complet), departement, roles: ["Saisisseur", "Responsable Technique"],
+//     agent_logistique, responsable, administrateur, emails }
+// D'autres noms de champs restent acceptés au cas où le format évoluerait.
 export function lireSession(donnees) {
   if (!donnees || typeof donnees !== 'object') return null
   const c = donnees.compte || donnees.utilisateur || donnees.user || donnees

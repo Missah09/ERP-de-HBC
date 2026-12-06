@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { chargerSession, seConnecter, MESSAGES } from '../api.js'
 
 // Design « PAGE DE CONNEXION » : bandeau bleu HBC à gauche (vide, voulu), formulaire à droite.
-// Ajouts (absents du design, demandés par la note de départ) : « Afficher »,
+// Ajouts (absents du design, demandés par la note de départ) : œil pour afficher le mot de passe,
 // « Mot de passe oublié ? … », messages d'erreur et de blocage, alerte Verr. Maj.
 export default function Connexion({ avis, onConnecte }) {
   const [identifiant, setIdentifiant] = useState('')
@@ -107,9 +107,11 @@ export default function Connexion({ avis, onConnecte }) {
                 className="bouton-afficher"
                 onClick={() => setAfficher((a) => !a)}
                 aria-pressed={afficher}
+                aria-label={afficher ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                title={afficher ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                 disabled={envoi}
               >
-                {afficher ? 'Masquer' : 'Afficher'}
+                {afficher ? <OeilFerme /> : <OeilOuvert />}
               </button>
             </div>
             {erreursChamps.motDePasse && (
@@ -134,5 +136,37 @@ export default function Connexion({ avis, onConnecte }) {
         </form>
       </section>
     </main>
+  )
+}
+
+// Œil ouvert : le mot de passe est caché, un clic l'affiche.
+function OeilOuvert() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  )
+}
+
+// Œil barré : le mot de passe est affiché, un clic le cache.
+function OeilFerme() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M3 3l18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
   )
 }

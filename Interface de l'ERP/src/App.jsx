@@ -41,28 +41,31 @@ export default function App() {
   }, [])
 
   const renvoyerALaConnexion = useCallback((texte, genre = 'attention') => {
+    // Oublier l'application ouverte (#/…) : après reconnexion, on revient aux tuiles.
+    if (window.location.hash) window.history.replaceState(null, '', window.location.pathname)
     setSession(null)
     setAvis(texte ? { genre, texte } : null)
     setEcran('connexion')
   }, [])
 
   // Pendant que le portail est ouvert : vérifier la session toutes les 30 s et au retour sur l'onglet.
+  const verifier = useCallback(async () => {
+    if (enCours.current) return
+    enCours.current = true
+    try {
+      const s = await chargerSession()
+      if (!s) renvoyerALaConnexion(MESSAGES.sessionTerminee)
+      else setSession(s)
+    } catch (e) {
+      if (e.genre === 'autre-appareil') renvoyerALaConnexion(e.message)
+      // Serveur momentanément injoignable : on ne déconnecte pas, on réessaiera.
+    } finally {
+      enCours.current = false
+    }
+  }, [renvoyerALaConnexion])
+
   useEffect(() => {
     if (ecran !== 'portail') return
-    const verifier = async () => {
-      if (enCours.current) return
-      enCours.current = true
-      try {
-        const s = await chargerSession()
-        if (!s) renvoyerALaConnexion(MESSAGES.sessionTerminee)
-        else setSession(s)
-      } catch (e) {
-        if (e.genre === 'autre-appareil') renvoyerALaConnexion(e.message)
-        // Serveur momentanément injoignable : on ne déconnecte pas, on réessaiera.
-      } finally {
-        enCours.current = false
-      }
-    }
     const minuterie = setInterval(verifier, VERIFICATION_SESSION_MS)
     const auRetour = () => document.visibilityState === 'visible' && verifier()
     document.addEventListener('visibilitychange', auRetour)
@@ -70,7 +73,7 @@ export default function App() {
       clearInterval(minuterie)
       document.removeEventListener('visibilitychange', auRetour)
     }
-  }, [ecran, renvoyerALaConnexion])
+  }, [ecran, verifier])
 
   const apresConnexion = (s) => {
     setSession(s)
@@ -89,5 +92,5 @@ export default function App() {
 
   if (ecran === 'chargement') return <Chargement />
   if (ecran === 'connexion') return <Connexion avis={avis} onConnecte={apresConnexion} />
-  return <Portail session={session} onDeconnexion={deconnexion} onSessionPerdue={renvoyerALaConnexion} />
+  return <Portail session={session} onDeconnexion={deconnexion} onVerifierSession={verifier} />
 }
