@@ -1,0 +1,42 @@
+Hira : 
+MIIA - Dynasty (Lyrics)
+
+Allons faire un brainstorming de ce projet !
+
+Problème :
+Les équipes terrain envoient des vingtaines de photos (avec coordonnées gps + infos des équipes qui envoient) plusieurs fois par jour. La Field Manager prend ces photos une à une et copie manuellement les infos figurant sur ces photos. Puis, elle recopie ces informations sur le kmz prédéfini (sur google earth) afin d'avoir une trace des travaux faits. Ensuite, lorsque le chantier est terminé, c'est-à-dire que le kmz prédéfini est également terminé, la Field Manager vérifie les informations entrées sur le kmz et les photos une à une. Aussi, chaque information sur chaque point gps est enregistrée sur excel pour suivi. Enfin, un excel contenant des informations du chantier et les travaux est envoyé au client. Les équipes terrains n'utilisent que des téléphones mobiles (android).
+
+Solution 1 :
+- Application web (mobile) pour envoyer les photos du terrain (par le superviseur) + les infos gps, envoyées au serveur local de l'entreprise par VPN (par jour)
+- Application web pour récupérer les photos dans le serveur (à chaque période définie) + traitement de ces photos
+Traitement = 
+1) Entre le kmz de travail    
+2) Lecture du texte sur chaque photo           
+3) Enregistre les données de chaque photo sur le kmz (misy aperçu eo amin'ny app web)             
+4) Export Excel
+
+
+INTERFACE MOBILE (pour les équipes terrain) pour :
+- Sélectionner un chantier
+- Sélectionner une photo existante
+- Enregistrer les coordonnées GPS
+- Associer les informations de l'équipe
+- Associer les informations de l'équipe
+- Envoyer les photos au serveur de l'entreprise
+- Vérifier que les photos ont bien été reçues
+INTERFACE WEB (pour la Field Manager) pour :
+- Créer et gérer les chantiers
+- Ajouter un nouveau kmz
+- Consulter et Classer les photos reçues
+- Extraire automatiquement les informations présentes sur les photos
+- Visualiser les points GPS et intégrer au kmz prédéfini
+- Vérifier et exporter les données vers Excel et Kmz
+
+
+
+
+
+
+
+
+

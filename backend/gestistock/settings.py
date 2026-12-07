@@ -119,10 +119,10 @@ if _WHITENOISE:
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
     }
-# L'interface construite (frontend/dist : index.html, assets/…) est servie à la racine du site.
-if FRONTEND_DIST.exists():
-    WHITENOISE_ROOT = FRONTEND_DIST
-    WHITENOISE_INDEX_FILE = True
+# Interfaces de l'ERP (07/12/2026) : servies par gestistock/applications.py, chacune sous son chemin
+# (accueil à la racine, GestiStock sous /stock/, GDED sous /gded/). Avant : GestiStock seul à la racine (WHITENOISE_ROOT).
+# Les applications s'ouvrent dans l'accueil de l'ERP (cadre de la même adresse) : SAMEORIGIN au lieu de DENY.
+X_FRAME_OPTIONS = "SAMEORIGIN"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {

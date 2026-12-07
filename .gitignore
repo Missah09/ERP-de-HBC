@@ -25,3 +25,10 @@ Thumbs.db
 desktop.ini
 backend/.env.*
 !backend/.env.exemple
+# ERP de HBC (07/12/2026) : pour toutes les applications (Interface de l'ERP, GDED/Frontend, Agenda HBC/Frontend…)
+node_modules/
+dist/
+inventaire-docs.txt
+outils/message-commit.txt
+# Cahier des charges du GDED : gardé sur le PC, pas sur GitHub (retiré de GitHub par l'utilisateur le 07/12/2026)
+GDED/Docs/GDED HBC.txt
